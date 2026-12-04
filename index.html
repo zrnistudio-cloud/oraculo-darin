@@ -175,13 +175,12 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
  </header>
  <div class="ask">
   <form class="search" id="f" autocomplete="off">
-   <input id="q" type="search" placeholder="Meryl Streep, Lali, Kevin Bacon…" aria-label="Actor o actriz" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+   <input id="q" type="search" placeholder="Escribí el nombre de un actor o una actriz…" aria-label="Actor o actriz" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
    <button class="btn" type="submit">Buscar</button>
    <button class="btn ghost" type="button" id="rnd">Al azar</button>
    <ul class="sugg" id="sugg" role="listbox" hidden></ul>
   </form>
-  <div id="chips"></div>
- </div>
+   </div>
  <div class="arena"><div class="circle" id="circle"><svg id="svg" viewBox="-500 -500 1000 1000" role="img" aria-label="Círculo de conexiones con Ricardo Darín en el centro"></svg></div></div>
 </section>
 <section class="reading">
@@ -383,8 +382,7 @@ async function render(steps,k,my){
 }
 
 /* ---------- buscador ---------- */
-const QK=[["Kevin Bacon",4724],["Meryl Streep",5064],["Lali Espósito",null],["Pedro Pascal",null],["Anya Taylor-Joy",null]];
-const chips=()=>`<div class="chips">${QK.map(([n,id])=>`<button class="chip" type="button" data-q="${esc(n)}"${id?` data-id="${id}"`:""}>${esc(n)}</button>`).join("")}</div>`;
+const chips=()=>"";
 document.addEventListener("click",async e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.id)return pick(+b.dataset.id,b.dataset.q);q.value=b.dataset.q;const r=await search(b.dataset.q);if(r[0])pick(r[0].id,r[0].name)});
 const tip=$("tip"),tImg=tip.querySelector("img"),tTx=tip.querySelector("span");
 const lin=$("lineage");function lineage(id){let a=pos.get(id);if(!a)return;const pts=[a];for(let n=0;n<8;n++){const pa=par.get(id);const b=pos.get(pa);if(!b)break;pts.push(b);id=pa}pts.push({x:0,y:0});lin.innerHTML=`<polyline class="lin" points="${pts.map(q=>q.x.toFixed(1)+","+q.y.toFixed(1)).join(" ")}"/>`}
@@ -408,7 +406,6 @@ async function stats(){const i=await rpc("oraculo_info");const fmt=n=>Number(n||
   const done=!!(i&&i.personas>1000&&i.promedio);
   $("stats").innerHTML=[[fmt(i?.titulos),"películas y series con elenco cargado"],[done?fmt(i?.personas):"…","personas conectadas con Ricardo"],[done&&i?.promedio?String(i.promedio).replace(".",","):"…","número de Darín promedio"],[done&&i?.max?i.max:"…","anillos hasta el borde"]].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
 }
-$("chips").innerHTML=chips();
 const h1=$("h1");h1.setAttribute("aria-label",h1.textContent);{let n=0;h1.innerHTML=h1.textContent.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="l" style="--i:${n++}">${esc(c)}</span>`).join("")}</span>`).join(" ")}
 let amb=false,vis=true;
 function ambient(){if(amb||RM)return;amb=true;try{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(circ)}catch(_){}
