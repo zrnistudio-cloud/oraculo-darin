@@ -233,6 +233,7 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
 .foot .tmdb{display:flex;gap:14px;align-items:center;max-width:560px}
 .foot .tmdb>a{display:block;flex:none;line-height:0}
 .foot .tmdb img{display:block;height:32px;width:76px;flex:none}
+@media(max-width:640px){.foot .tmdb{flex-direction:column;align-items:flex-start;gap:12px}}
 .foot .built{flex-basis:100%;margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(255,138,107,.15);font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
 .foot .built a{text-decoration:none;font-weight:600}
 .foot a{color:var(--parch)}
@@ -242,7 +243,7 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
  <div class="wrap">
   <div class="tmdb">
    <a href="https://www.themoviedb.org" rel="noopener" target="_blank"><img src="tmdb-logo.svg" width="76" height="32" alt="TMDB" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'TMDB'}))"></a>
-   <span>Datos e imágenes de <a href="https://www.themoviedb.org" rel="noopener" target="_blank">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+   <span>Datos e imágenes de <a href="https://www.themoviedb.org" rel="noopener" target="_blank">The Movie Database (TMDB)</a>.</span>
   </div>
   <a class="cafe" href="https://cafecito.app/mfernandaj" rel="noopener" target="_blank"><img srcset="https://cdn.cafecito.app/imgs/buttons/button_4.png 1x, https://cdn.cafecito.app/imgs/buttons/button_4_2x.png 2x, https://cdn.cafecito.app/imgs/buttons/button_4_3.75x.png 3.75x" src="https://cdn.cafecito.app/imgs/buttons/button_4.png" alt="Invitame un café en cafecito.app"></a>
  <p class="built">Built by <a href="https://zrnistudio.com" rel="noopener" target="_blank">ZRNISTUDIO.COM</a></p>
