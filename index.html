@@ -156,17 +156,21 @@ h1{font-family:"Cinzel Decorative",Cinzel,serif;font-size:clamp(34px,6vw,66px);b
 .foot{border-top:1px solid rgba(255,138,107,.25);padding:28px max(5vw,16px) 40px;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--soft)}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .foot .tmdb{display:flex;gap:14px;align-items:center;max-width:560px}
-.foot .tmdb img{height:22px;width:auto;flex:none}
+.foot .tmdb>a{display:block;flex:none;line-height:0}
+.foot .tmdb img{display:block;height:32px;width:76px;flex:none}
+.foot .built{flex-basis:100%;margin:6px 0 0;padding-top:16px;border-top:1px solid rgba(255,138,107,.15);font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.foot .built a{text-decoration:none;font-weight:600}
 .foot a{color:var(--parch)}
 .cafe img{height:46px;width:auto;display:block}
 </style>
 <footer class="foot">
  <div class="wrap">
   <div class="tmdb">
-   <a href="https://www.themoviedb.org" rel="noopener" target="_blank"><img src="tmdb-logo.svg" alt="TMDB" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'TMDB'}))"></a>
+   <a href="https://www.themoviedb.org" rel="noopener" target="_blank"><img src="tmdb-logo.svg" width="76" height="32" alt="TMDB" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'TMDB'}))"></a>
    <span>Datos e imágenes de <a href="https://www.themoviedb.org" rel="noopener" target="_blank">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
   </div>
   <a class="cafe" href="https://cafecito.app/mfernandaj" rel="noopener" target="_blank"><img srcset="https://cdn.cafecito.app/imgs/buttons/button_4.png 1x, https://cdn.cafecito.app/imgs/buttons/button_4_2x.png 2x, https://cdn.cafecito.app/imgs/buttons/button_4_3.75x.png 3.75x" src="https://cdn.cafecito.app/imgs/buttons/button_4.png" alt="Invitame un café en cafecito.app"></a>
+ <p class="built">Built by <a href="https://zrnistudio.com" rel="noopener" target="_blank">ZRNISTUDIO.COM.AR</a></p>
  </div>
 </footer>
 
