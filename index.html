@@ -100,7 +100,7 @@ h1{font-family:"Cinzel Decorative",Cinzel,serif}
 .chip{border:1px solid rgba(255,138,107,.4);background:transparent;color:var(--parch);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:40px;font-size:17px}
 .chip:hover{border-color:var(--spell);color:var(--spell)}
 .hint{color:var(--soft);font-size:16px;margin:14px 0 0}
-.hero{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(4px,1.2vh,14px);padding:clamp(12px,2.2vh,26px) max(3vw,12px) clamp(14px,2.6vh,30px);overflow:hidden;background:radial-gradient(45% 55% at 50% 52%,rgba(22,57,59,.9),transparent 75%)}
+.hero{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:clamp(6px,1.4vh,16px);padding:clamp(12px,2.2vh,26px) max(3vw,12px) clamp(14px,2.6vh,30px);overflow:hidden;background:radial-gradient(45% 55% at 50% 52%,rgba(22,57,59,.9),transparent 75%)}
 .top{text-align:center;position:relative;z-index:3}
 .top .kick{margin:0 0 4px}
 h1{font-size:clamp(30px,min(5vw,6.2vh),60px);filter:drop-shadow(0 0 18px rgba(255,138,107,.45))}
@@ -114,17 +114,19 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
 .ask{position:relative;z-index:4;width:min(720px,100%);justify-self:center}
 #chips .chips{justify-content:center;margin-top:10px}
 #chips .chip{font-size:15px;min-height:36px;padding:4px 12px}
-.book{position:absolute;z-index:5;right:max(2vw,16px);top:50%;width:min(370px,32vw);max-height:calc(100% - 40px);overflow:auto;transform:translateY(-50%);background:rgba(11,26,28,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,138,107,.35);border-radius:22px;padding:22px 22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(255,138,107,.08) inset;animation:bookin .6s cubic-bezier(.2,.8,.2,1) both}
+.reading{padding:0 max(3vw,12px) clamp(20px,4vh,40px);scroll-margin-top:12px}
+.book{position:relative;max-width:1180px;margin:0 auto;background:rgba(11,26,28,.86);border:1px solid rgba(255,138,107,.35);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(255,138,107,.08) inset;animation:bookup .7s cubic-bezier(.2,.8,.2,1) both}
+.book #bk{display:grid;grid-template-columns:minmax(0,1fr);gap:0 clamp(20px,4vw,48px)}
+@media(min-width:860px){.book #bk:has(.steps){grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr)}.book #bk:has(.steps)>.k,.book #bk:has(.steps)>h2,.book #bk:has(.steps)>.q,.book #bk:has(.steps)>.acts,.book #bk:has(.steps)>.chips{grid-column:1}.book #bk:has(.steps)>.steps{grid-column:2;grid-row:1/span 6;align-self:start;margin:44px 0 0}}
 .book[hidden]{display:none}
-@keyframes bookin{from{opacity:0;transform:translate(30px,-50%)}}
 .book .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,138,107,.4);background:transparent;color:var(--gold);cursor:pointer;font-size:15px}
 .book h2{margin-right:36px}
 .book .k{font-size:clamp(56px,7vw,88px)}
 @media (min-aspect-ratio:4/5){#chips{display:none}}
+.ask .sugg{z-index:20}
 @media (max-aspect-ratio:4/5){
  .hero{height:auto;min-height:100svh;grid-template-rows:auto auto auto auto;align-content:center;overflow:visible}
  .arena{container-type:normal}.circle{width:min(100%,680px)}
- .book{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:640px;max-height:none;justify-self:center;animation-name:bookup}
 }
 @keyframes bookup{from{opacity:0;transform:translateY(20px)}}
 .dn{animation:none}
@@ -170,7 +172,6 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
   <h1 id="h1">El Oráculo de Darín</h1>
   <p class="sub">Nombrá a alguien del cine y el círculo revela los grados de separación con Ricardo.</p>
  </header>
- <div class="arena"><div class="circle" id="circle"><svg id="svg" viewBox="-500 -500 1000 1000" role="img" aria-label="Círculo de conexiones con Ricardo Darín en el centro"></svg></div></div>
  <div class="ask">
   <form class="search" id="f" autocomplete="off">
    <input id="q" type="search" placeholder="Meryl Streep, Lali, Kevin Bacon…" aria-label="Actor o actriz" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
@@ -180,6 +181,9 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
   </form>
   <div id="chips"></div>
  </div>
+ <div class="arena"><div class="circle" id="circle"><svg id="svg" viewBox="-500 -500 1000 1000" role="img" aria-label="Círculo de conexiones con Ricardo Darín en el centro"></svg></div></div>
+</section>
+<section class="reading">
  <aside class="book" id="book" aria-live="polite" hidden><button class="x" id="x" type="button" aria-label="Cerrar la lectura">✕</button><div id="bk"></div></aside>
 </section>
 
@@ -301,9 +305,9 @@ let lastE=0;$("circle").addEventListener("pointermove",e=>{const t=performance.n
 
 /* ---------- dibujo del camino ---------- */
 const trails=$("trails"),labels=$("labels"),faces=$("faces"),bookEl=$("book"),book=$("bk"),circ=$("circle"),PORT=matchMedia("(max-aspect-ratio:4/5)");let tok=0,shift=0;
-function openBook(){const was=!bookEl.hidden;bookEl.hidden=false;if(PORT.matches){circ.style.transform="";shift=0;return false}const c=circ.getBoundingClientRect(),b=bookEl.getBoundingClientRect(),L=c.left+shift,need=Math.max(0,L+c.width+14-b.left),s2=Math.min(need,Math.max(0,L-12));const ch=s2!==shift;shift=s2;circ.style.transform=s2?`translateX(${-s2}px)`:"";return ch&&!was}
-function closeBook(){bookEl.hidden=true;shift=0;circ.style.transform=""}
-$("x").onclick=closeBook;addEventListener("resize",()=>{if(!bookEl.hidden)openBook()});
+function openBook(){bookEl.hidden=false;return false}
+function closeBook(){bookEl.hidden=true}
+$("x").onclick=closeBook;
 function show(h){openBook();book.innerHTML=h}
 const fs=()=>{const w=svg.clientWidth||800;return [Math.max(24,12.5/(w/1000)),Math.max(19,10/(w/1000))]};
 function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
@@ -374,6 +378,7 @@ async function render(steps,k,my){
   for(let i=0;i<films.length;i++){await wait(300);if(my!==tok)return;await draw(pts[i],pts[i+1],films[i],my);if(my!==tok)return;
     face(people[i+1],pts[i+1]);show1(i+1);burst(pts[i+1],i+1===people.length-1);
     add(`<li${i+1===people.length-1?' class="sun"':""}>${avatar(people[i+1])}<span>en <i>${esc(films[i].title)}</i>${films[i].year?` (${films[i].year})`:""} con <b>${esc(people[i+1].name)}</b></span></li>`)}
+  await wait(900);if(my===tok)bookEl.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});
 }
 
 /* ---------- buscador ---------- */
