@@ -365,9 +365,8 @@ async function cast(id,name){
 async function render(steps,k,my){
   const people=steps.filter(s=>s.type==="person"),films=steps.filter(s=>s.type==="title");
   const who=people[0];
-  book.innerHTML=`<div class="k">${k}</div><h2>${k===0?"Es Ricardo en persona":`${esc(who.name)} está a ${k} ${k===1?"paso":"pasos"} de Ricardo`}</h2><p class="q">${quips[Math.min(k,quips.length-1)]}</p><ol class="steps" id="steps"></ol><div class="acts"><button class="btn ghost" id="again" type="button">Ver de nuevo</button><button class="btn ghost" id="cp" type="button">Copiar el camino</button></div>${chips()}`;
+  book.innerHTML=`<div class="k">${k}</div><h2>${k===0?"Es Ricardo en persona":`${esc(who.name)} está a ${k} ${k===1?"paso":"pasos"} de Ricardo`}</h2><p class="q">${quips[Math.min(k,quips.length-1)]}</p><ol class="steps" id="steps"></ol><div class="acts"><button class="btn ghost" id="again" type="button">Ver de nuevo</button></div>${chips()}`;
   $("again").onclick=()=>{++tok;clear();render(steps,k,tok)};
-  $("cp").onclick=async e=>{const t=steps.map(x=>x.type==="person"?x.name:`(${x.title}${x.year?", "+x.year:""})`).join(" → ")+` · Número de Darín ${k}`;try{await navigator.clipboard.writeText(t);e.target.textContent="¡Copiado!"}catch(_){e.target.textContent="No se pudo copiar"}};
   const pts=place(people,hash(who.name)/4294967296*6.283),st=$("steps"),add=h=>st.insertAdjacentHTML("beforeend",h);
   baseBoxes();pts.forEach((pt,i)=>{if(pt.x||pt.y){const r=people[i].profile_path?FR()+4:9;boxes.push({x:pt.x-r,y:pt.y-r,width:2*r,height:2*r,f:1})}});
   const NL=people.map((p,i)=>{const t=nameLabel(p,pts[i]);if(t)t.style.display="none";return t}),show1=i=>{if(NL[i])NL[i].style.display=""};
