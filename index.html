@@ -26,6 +26,7 @@ button,input{font:inherit}:focus-visible{outline:2px solid var(--spell);outline-
 #fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ip")</script>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -34,7 +35,7 @@ button,input{font:inherit}:focus-visible{outline:2px solid var(--spell);outline-
 <style>
 .top{text-align:center;padding-bottom:8px}
 .kick{font-family:Cinzel,serif;color:var(--gold);font-size:14px;letter-spacing:.06em;margin:0 0 10px}
-h1{font-family:"Cinzel Decorative",Cinzel,serif;font-size:clamp(34px,6vw,66px);background:linear-gradient(180deg,#ffffff 10%,#ffc9b8 50%,#ff7a5c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,138,107,.35))}
+h1{font-family:"Cinzel Decorative",Cinzel,serif}
 .sub{color:var(--soft);max-width:58ch;margin:12px auto 22px;font-size:20px}
 .search{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;max-width:720px;margin:0 auto;text-align:left}
 @media(max-width:600px){.search{grid-template-columns:minmax(0,1fr) auto}.search #rnd{grid-column:1/-1;justify-self:center;min-height:44px}}
@@ -48,23 +49,8 @@ h1{font-family:"Cinzel Decorative",Cinzel,serif;font-size:clamp(34px,6vw,66px);b
 .sugg li[aria-selected=true],.sugg li:hover{background:rgba(255,138,107,.14)}
 .sugg small{color:var(--gold);font-family:Cinzel,serif;font-size:13px;white-space:nowrap}
 </style>
-<header class="band top">
- <div class="wrap">
-  <p class="kick">✦ Todos los caminos conducen a Ricardo ✦</p>
-  <h1>El Oráculo de Darín</h1>
-  <p class="sub">Nombrá a alguien del cine y el círculo revela los grados de separación con Ricardo.</p>
-  <form class="search" id="f" autocomplete="off">
-   <input id="q" type="search" placeholder="Meryl Streep, Lali, Kevin Bacon…" aria-label="Actor o actriz" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
-   <button class="btn" type="submit">Buscar</button>
-   <button class="btn ghost" type="button" id="rnd">Al azar</button>
-   <ul class="sugg" id="sugg" role="listbox" hidden></ul>
-  </form>
- </div>
-</header>
-
 <style>
-.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding-top:10px}
-.circle{position:relative;aspect-ratio:1;width:100%;max-width:820px;justify-self:center}
+.circle{position:relative}
 .circle svg{width:100%;height:100%;display:block;overflow:visible}
 .spin{transform-box:view-box;transform-origin:center;animation:rot 120s linear infinite}
 .spin.r{animation-duration:80s;animation-direction:reverse}
@@ -114,14 +100,87 @@ h1{font-family:"Cinzel Decorative",Cinzel,serif;font-size:clamp(34px,6vw,66px);b
 .chip{border:1px solid rgba(255,138,107,.4);background:transparent;color:var(--parch);border-radius:99px;padding:6px 14px;cursor:pointer;min-height:40px;font-size:17px}
 .chip:hover{border-color:var(--spell);color:var(--spell)}
 .hint{color:var(--soft);font-size:16px;margin:14px 0 0}
-@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.hero{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(4px,1.2vh,14px);padding:clamp(12px,2.2vh,26px) max(3vw,12px) clamp(14px,2.6vh,30px);overflow:hidden;background:radial-gradient(45% 55% at 50% 52%,rgba(22,57,59,.9),transparent 75%)}
+.top{text-align:center;position:relative;z-index:3}
+.top .kick{margin:0 0 4px}
+h1{font-size:clamp(30px,min(5vw,6.2vh),60px);filter:drop-shadow(0 0 18px rgba(255,138,107,.45))}
+h1 .w{display:inline-block;white-space:nowrap}
+h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%) 170% 0/300% 100% no-repeat,linear-gradient(180deg,#fff 10%,#ffc9b8 50%,#ff7a5c);-webkit-background-clip:text;background-clip:text;animation:glint 9s ease-in-out calc(1s + var(--i)*.035s) infinite}
+@keyframes glint{0%{background-position:170% 0,0 0}14%,100%{background-position:-70% 0,0 0}}
+.top .sub{margin:6px auto 0;font-size:clamp(16px,2.2vh,19px)}
+.arena{position:relative;container-type:size;display:grid;place-items:center;z-index:2}
+.circle{width:min(100cqw,100cqh);aspect-ratio:1;isolation:isolate;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.circle::before{content:"";position:absolute;inset:-3%;border-radius:50%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(143,245,210,.16),transparent 22%,rgba(255,138,107,.18),transparent 48%,rgba(143,245,210,.12),transparent 74%,rgba(255,194,174,.16),transparent);filter:blur(34px);animation:rot 28s linear infinite}
+.ask{position:relative;z-index:4;width:min(720px,100%);justify-self:center}
+#chips .chips{justify-content:center;margin-top:10px}
+#chips .chip{font-size:15px;min-height:36px;padding:4px 12px}
+.book{position:absolute;z-index:5;right:max(2vw,16px);top:50%;width:min(370px,32vw);max-height:calc(100% - 40px);overflow:auto;transform:translateY(-50%);background:rgba(11,26,28,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,138,107,.35);border-radius:22px;padding:22px 22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(255,138,107,.08) inset;animation:bookin .6s cubic-bezier(.2,.8,.2,1) both}
+.book[hidden]{display:none}
+@keyframes bookin{from{opacity:0;transform:translate(30px,-50%)}}
+.book .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,138,107,.4);background:transparent;color:var(--gold);cursor:pointer;font-size:15px}
+.book h2{margin-right:36px}
+.book .k{font-size:clamp(56px,7vw,88px)}
+@media (min-aspect-ratio:4/5){#chips{display:none}}
+@media (max-aspect-ratio:4/5){
+ .hero{height:auto;min-height:100svh;grid-template-rows:auto auto auto auto;align-content:center;overflow:visible}
+ .arena{container-type:normal}.circle{width:min(100%,680px)}
+ .book{position:relative;right:auto;top:auto;transform:none;width:100%;max-width:640px;max-height:none;justify-self:center;animation-name:bookup}
+}
+@keyframes bookup{from{opacity:0;transform:translateY(20px)}}
+.dn{animation:none}
+.tr,.wave{display:none}
+.lin{fill:none;stroke:var(--spell);stroke-width:2;opacity:.75;stroke-dasharray:5 7;animation:flow .9s linear infinite;filter:url(#glow)}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.dot{transform-box:fill-box;transform-origin:center}
+/* ---- entrada mágica: niebla, chispa en espiral, el sol se enciende, los anillos se trazan, el título emerge ---- */
+.fog{position:fixed;inset:0;pointer-events:none;z-index:8;display:none;overflow:hidden}
+.ip .fog{display:block}
+.fog i{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;opacity:0;animation:fogfly 2.9s cubic-bezier(.5,0,.3,1) both}
+.fog i:nth-child(1){background:radial-gradient(closest-side,rgba(205,240,232,.5),rgba(70,135,135,.34) 42%,rgba(11,26,28,0) 76%)}
+.fog i:nth-child(2){translate:-20% 10%;animation-delay:.45s;background:radial-gradient(closest-side,rgba(255,205,186,.34),rgba(120,85,75,.22) 45%,transparent 76%)}
+.fog i:nth-child(3){translate:22% -12%;animation-delay:.9s;background:radial-gradient(closest-side,rgba(170,232,220,.4),rgba(40,92,96,.3) 45%,transparent 76%)}
+@keyframes fogfly{0%{opacity:.95;transform:scale(.7)}100%{opacity:0;transform:scale(3.1)}}
+.ip .circle{animation:emerge 3.9s cubic-bezier(.16,.8,.2,1) .1s both}
+@keyframes emerge{from{opacity:0;transform:scale(.22) rotate(-160deg)}30%{opacity:1}to{opacity:1;transform:none}}
+.ip .tr{display:block;fill:none;stroke:#ffe2d4;stroke-width:3.5;stroke-dasharray:1;stroke-dashoffset:1;filter:url(#glow);animation:trace 1.1s cubic-bezier(.5,0,.2,1) var(--d) both}
+@keyframes trace{70%{stroke-dashoffset:0;opacity:1}to{stroke-dashoffset:0;opacity:0}}
+.ip .wave{display:block;fill:none;stroke:var(--spell);stroke-width:3;vector-effect:non-scaling-stroke;transform-box:view-box;transform-origin:0 0;animation:wave 1.6s cubic-bezier(.1,.7,.3,1) 1.75s both}
+@keyframes wave{from{transform:scale(.3);opacity:1}to{transform:scale(12.5);opacity:0}}
+.ip .ringin{animation:fadein .9s ease-out var(--d) both}
+@keyframes fadein{from{opacity:0}}
+.ip .raysin{transform-box:view-box;transform-origin:0 0;animation:raysin 1.3s cubic-bezier(.2,1.4,.4,1) 1.8s both}
+@keyframes raysin{from{opacity:0;transform:scale(0) rotate(-120deg)}}
+.ip .sunc{animation:ignite 1.1s cubic-bezier(.2,1.7,.4,1) 1.7s both}
+@keyframes ignite{from{transform:scale(0)}}
+.ip .dn,.ip .runes,.ip .halo{animation:fadein 1.2s ease-out 2.3s both}
+.ip .dot{animation:pop .6s cubic-bezier(.2,1.8,.4,1) var(--d) both}
+@keyframes pop{from{transform:scale(0)}}
+.ip h1 .l{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) calc(2.5s + var(--i)*.05s) both,glint 9s ease-in-out calc(3.7s + var(--i)*.035s) infinite}
+@keyframes rise{from{opacity:0;transform:translateY(.4em) scale(1.35);filter:blur(10px)}}
+.ip .kick{animation:fadeup 1s ease-out 3.2s both}.ip .sub{animation:fadeup 1s ease-out 3.6s both}.ip .ask{animation:fadeup 1s ease-out 3.9s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}}
+
+
 </style>
 <main>
-<section class="band" style="padding-top:8px">
- <div class="wrap stage">
-  <div class="circle" id="circle"><svg id="svg" viewBox="-500 -500 1000 1000" role="img" aria-label="Círculo de conexiones con Ricardo Darín en el centro"></svg></div>
-  <aside class="book" id="book" aria-live="polite"></aside>
+<section class="hero" id="hero">
+ <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+ <header class="top">
+  <p class="kick">✦ Todos los caminos conducen a Ricardo ✦</p>
+  <h1 id="h1">El Oráculo de Darín</h1>
+  <p class="sub">Nombrá a alguien del cine y el círculo revela los grados de separación con Ricardo.</p>
+ </header>
+ <div class="arena"><div class="circle" id="circle"><svg id="svg" viewBox="-500 -500 1000 1000" role="img" aria-label="Círculo de conexiones con Ricardo Darín en el centro"></svg></div></div>
+ <div class="ask">
+  <form class="search" id="f" autocomplete="off">
+   <input id="q" type="search" placeholder="Meryl Streep, Lali, Kevin Bacon…" aria-label="Actor o actriz" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+   <button class="btn" type="submit">Buscar</button>
+   <button class="btn ghost" type="button" id="rnd">Al azar</button>
+   <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+  </form>
+  <div id="chips"></div>
  </div>
+ <aside class="book" id="book" aria-live="polite" hidden><button class="x" id="x" type="button" aria-label="Cerrar la lectura">✕</button><div id="bk"></div></aside>
 </section>
 
 <style>
@@ -203,28 +262,29 @@ const rot=(d,s)=>`<animateTransform attributeName="transform" type="rotate" from
 svg.innerHTML=`<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <radialGradient id="sun"><stop offset="0" stop-color="#fff4ec"/><stop offset=".5" stop-color="#ffb08f"/><stop offset="1" stop-color="#e8604a"/></radialGradient>
 <radialGradient id="halo"><stop offset="0" stop-color="#ff8a6b" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a6b" stop-opacity="0"/></radialGradient>
-<clipPath id="cp"><circle r="30"/></clipPath><clipPath id="cpd"><circle r="40"/></clipPath>
-<path id="rp" d="M0,-478a478,478 0 1,1 0,956a478,478 0 1,1 0,-956"/></defs>
-<g>${rot(360,120)}<circle r="492" class="ring" style="stroke:rgba(255,138,107,.4)"/><text font-family="Cinzel" font-size="17" letter-spacing="3" fill="rgba(255,138,107,.65)"><textPath href="#rp">${ringTxt.repeat(5)}</textPath></text></g>
-<g>${rot(-360,80)}${[0,1,2].map(i=>`<polygon points="${[0,1,2].map(j=>{const a=j*2.094+i*.698-1.571;return (Math.cos(a)*455).toFixed(1)+","+(Math.sin(a)*455).toFixed(1)}).join(" ")}" fill="none" stroke="rgba(255,138,107,.13)"/>`).join("")}</g>
-${[1,2,3,4,5,6].map(g=>`<circle r="${RAD[g]}" class="ring" ${g%2?'stroke-dasharray="2 7"':""}/><text class="rn" y="${-RAD[g]+5}" text-anchor="middle" paint-order="stroke" stroke="#0b1a1c" stroke-width="6">${["","I","II","III","IV","V","VI"][g]}</text>`).join("")}
-<g id="edges"></g><g id="dots"></g>
-<circle r="110" fill="url(#halo)"/><g>${rot(360,40)}${Array.from({length:24},(_,i)=>{const a=i*.2618,l=i%2?66:84;return `<line x1="${(Math.cos(a)*48).toFixed(1)}" y1="${(Math.sin(a)*48).toFixed(1)}" x2="${(Math.cos(a)*l).toFixed(1)}" y2="${(Math.sin(a)*l).toFixed(1)}" stroke="#ff8a6b" stroke-width="3" stroke-linecap="round"/>`}).join("")}</g>
+<clipPath id="cp" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>
+<path id="rp" d="M0,-478a478,478 0 1,1 0,956a478,478 0 1,1 0,-956"/><path id="rp2" d="M0,-138a138,138 0 1,1 0,276a138,138 0 1,1 0,-276"/></defs>
+<g class="ringin" style="--d:2.7s">${rot(360,120)}<circle r="492" class="ring" style="stroke:rgba(255,138,107,.4)"/><text font-family="Cinzel" font-size="17" letter-spacing="3" fill="rgba(255,138,107,.65)"><textPath href="#rp">${ringTxt.repeat(5)}</textPath></text></g>
+<g class="ringin" style="--d:2.5s">${rot(-360,80)}${[0,1,2].map(i=>`<polygon points="${[0,1,2].map(j=>{const a=j*2.094+i*.698-1.571;return (Math.cos(a)*455).toFixed(1)+","+(Math.sin(a)*455).toFixed(1)}).join(" ")}" fill="none" stroke="rgba(255,138,107,.13)"/>`).join("")}</g>
+${[1,2,3,4,5,6].map(g=>`<g class="ringin" style="--d:${(1.95+g*.12).toFixed(2)}s"><circle r="${RAD[g]}" class="ring" ${g%2?'stroke-dasharray="2 7"':""}/><text class="rn" y="${-RAD[g]+5}" text-anchor="middle" paint-order="stroke" stroke="#0b1a1c" stroke-width="6">${["","I","II","III","IV","V","VI"][g]}</text></g>`).join("")}
+<g>${[1,2,3,4,5,6].map(g=>RAD[g]).concat(492).map((r,i)=>`<circle class="tr" r="${r}" pathLength="1" transform="rotate(${i*57-90})" style="--d:${(1.8+i*.12).toFixed(2)}s"/>`).join("")}</g><circle class="wave" r="40"/>
+<g id="lineage"></g><g id="edges"></g><g id="dots"></g>
+<circle class="halo" r="110" fill="url(#halo)"/><g class="runes"><g>${rot(-360,70)}<text font-family="Cinzel" font-size="14" letter-spacing="7" fill="rgba(143,245,210,.6)"><textPath href="#rp2">${"✦ ☽ ✧ ☉ ✦ ☾ ✧ ☉ ".repeat(3)}</textPath></text></g></g><g class="raysin"><g>${rot(360,40)}${Array.from({length:24},(_,i)=>{const a=i*.2618,l=i%2?66:84;return `<line x1="${(Math.cos(a)*48).toFixed(1)}" y1="${(Math.sin(a)*48).toFixed(1)}" x2="${(Math.cos(a)*l).toFixed(1)}" y2="${(Math.sin(a)*l).toFixed(1)}" stroke="#ff8a6b" stroke-width="3" stroke-linecap="round"/>`}).join("")}</g></g>
 <circle class="sunc" r="42" fill="url(#sun)" filter="url(#glow)"/><g id="darinface"></g>
-<text class="nm" y="-100" text-anchor="middle" font-size="34" style="animation:none">Ricardo Darín</text>
+<text class="nm dn" id="dn" y="-100" text-anchor="middle" font-size="34">Ricardo Darín</text>
 <g id="trails"></g><g id="faces"></g><g id="labels"></g>`;
 
 /* constelación: personas reales por anillo (o estrellas decorativas mientras se arma el árbol) */
-const pos=new Map();
+const pos=new Map(),par=new Map();const DL=(g,k)=>`--d:${Math.max(0,2.05+g*.12+(hash(k)%35)/100-performance.now()/1000).toFixed(2)}s`;
 async function constellation(){
   const data=await rpc("oraculo_constelacion",{por_anillo:45});
   let s="";
   if(Array.isArray(data)&&data.length){
     const by=[];for(const p of data)(by[p.degree]=by[p.degree]||[]).push(p);
     const ang=new Map();
-    by.forEach((L,g)=>{if(!L||g>6)return;L.map(p=>[p,ang.get(p.parent)??hash(p.name)/4294967296*6.283]).sort((a,b)=>a[1]-b[1]).forEach(([p],i)=>{const a=(i+.5)/L.length*6.283-1.571,r=RAD[g]+((hash(p.name)%17)-8);ang.set(p.id,a);pos.set(p.id,{x:Math.cos(a)*r,y:Math.sin(a)*r,a,g});s+=`<circle class="dot" cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="4.2" data-id="${p.id}" data-n="${esc(p.name)}" data-p="${esc(p.profile_path||"")}"></circle>`})});
+    by.forEach((L,g)=>{if(!L||g>6)return;L.map(p=>[p,ang.get(p.parent)??hash(p.name)/4294967296*6.283]).sort((a,b)=>a[1]-b[1]).forEach(([p],i)=>{const a=(i+.5)/L.length*6.283-1.571,r=RAD[g]+((hash(p.name)%17)-8);ang.set(p.id,a);par.set(p.id,p.parent);pos.set(p.id,{x:Math.cos(a)*r,y:Math.sin(a)*r,a,g});s+=`<circle class="dot" style="${DL(g,p.name)}" cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="4.2" data-id="${p.id}" data-n="${esc(p.name)}" data-p="${esc(p.profile_path||"")}"></circle>`})});
   }else{
-    for(let i=0;i<260;i++){const g=1+(hash("g"+i)%6),a=hash("a"+i)/4294967296*6.283,r=RAD[g]+(hash("r"+i)%17)-8;s+=`<circle class="dot deco" cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="3.4"/>`}
+    for(let i=0;i<260;i++){const g=1+(hash("g"+i)%6),a=hash("a"+i)/4294967296*6.283,r=RAD[g]+(hash("r"+i)%17)-8;s+=`<circle class="dot deco" style="${DL(g,"d"+i)}" cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="3.4"/>`}
   }
   $("dots").innerHTML=s;
 }
@@ -235,15 +295,26 @@ const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.he
 const toScreen=(x,y)=>{const m=svg.getScreenCTM();return m?[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]:[0,0]};
 function emit(X,Y,n,sp=1.6,hue){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=Math.random()*sp;P.push({x:X,y:Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.3,l:1,d:.012+Math.random()*.02,s:.6+Math.random()*1.8,c:hue??(Math.random()<.6?"143,245,210":"255,138,107")})}if(!run){run=true;requestAnimationFrame(tick)}}
 function tick(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);cx.globalCompositeOperation="lighter";
- for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.98;p.l-=p.d;const r=p.s*(1+2*p.l);cx.fillStyle=`rgba(${p.c},${Math.max(p.l,0)})`;cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);cx.fill();if(p.s>1.8){cx.fillStyle=`rgba(255,255,255,${p.l*.8})`;cx.fillRect(p.x-r*2.4,p.y-.4,r*4.8,.8);cx.fillRect(p.x-.4,p.y-r*2.4,.8,r*4.8)}}
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g??.025;p.vx*=.98;p.l-=p.d;const r=p.s*(1+2*p.l);cx.fillStyle=`rgba(${p.c},${Math.max(p.fi?Math.min(p.l,(1-p.l)*4):p.l,0)})`;cx.beginPath();cx.arc(p.x,p.y,r,0,6.283);cx.fill();if(p.s>1.8){cx.fillStyle=`rgba(255,255,255,${p.l*.8})`;cx.fillRect(p.x-r*2.4,p.y-.4,r*4.8,.8);cx.fillRect(p.x-.4,p.y-r*2.4,.8,r*4.8)}}
  P=P.filter(p=>p.l>0);if(P.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
 let lastE=0;$("circle").addEventListener("pointermove",e=>{const t=performance.now();if(t-lastE>30){lastE=t;emit(e.clientX,e.clientY,2,.9)}});
 
 /* ---------- dibujo del camino ---------- */
-const trails=$("trails"),labels=$("labels"),faces=$("faces"),book=$("book");let tok=0;
-const fs=()=>{const w=svg.clientWidth||800;return [Math.max(24,14/(w/1000)),Math.max(19,12/(w/1000))]};
+const trails=$("trails"),labels=$("labels"),faces=$("faces"),bookEl=$("book"),book=$("bk"),circ=$("circle"),PORT=matchMedia("(max-aspect-ratio:4/5)");let tok=0,shift=0;
+function openBook(){const was=!bookEl.hidden;bookEl.hidden=false;if(PORT.matches){circ.style.transform="";shift=0;return false}const c=circ.getBoundingClientRect(),b=bookEl.getBoundingClientRect(),L=c.left+shift,need=Math.max(0,L+c.width+14-b.left),s2=Math.min(need,Math.max(0,L-12));const ch=s2!==shift;shift=s2;circ.style.transform=s2?`translateX(${-s2}px)`:"";return ch&&!was}
+function closeBook(){bookEl.hidden=true;shift=0;circ.style.transform=""}
+$("x").onclick=closeBook;addEventListener("resize",()=>{if(!bookEl.hidden)openBook()});
+function show(h){openBook();book.innerHTML=h}
+const fs=()=>{const w=svg.clientWidth||800;return [Math.max(24,12.5/(w/1000)),Math.max(19,10/(w/1000))]};
 function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
-function settle(t){labels.append(t);const dir=+t.getAttribute("y")<0?-1:1;for(let i=0;i<8;i++){const b=t.getBBox();const hit=[...labels.children].some(o=>{if(o===t)return false;const c=o.getBBox();return b.x<c.x+c.width&&c.x<b.x+b.width&&b.y<c.y+c.height&&c.y<b.y+b.height});if(!hit)return;t.setAttribute("y",(+t.getAttribute("y")+dir*b.height*.9).toFixed(1))}}
+const boxes=[];const FR=()=>{const w=svg.clientWidth||800;return Math.max(34,21/(w/1000))};
+const hit=b=>boxes.some(c=>b.x<c.x+c.width&&c.x<b.x+b.width&&b.y<c.y+c.height&&c.y<b.y+b.height);
+const ov=b=>boxes.reduce((s,c)=>s+Math.max(0,Math.min(b.x+b.width,c.x+c.width)-Math.max(b.x,c.x))*Math.max(0,Math.min(b.y+b.height,c.y+c.height)-Math.max(b.y,c.y))*(c.f?3:1),0);
+function put(t,cands,isFace){labels.append(t);let best=null;const set=([x,y,a])=>{t.setAttribute("x",x.toFixed(1));t.setAttribute("y",y.toFixed(1));t.setAttribute("text-anchor",a);for(const ts of t.querySelectorAll("tspan"))ts.setAttribute("x",x.toFixed(1))};
+  for(const c of cands){set(c);const b=t.getBBox(),q={x:b.x-6,y:b.y-3,width:b.width+12,height:b.height+6},out=Math.max(0,-540-q.x)+Math.max(0,q.x+q.width-540)+Math.max(0,-540-q.y)+Math.max(0,q.y+q.height-540),sc=ov(q)+out*400;
+    if(!best||sc<best.sc)best={c,q,sc};if(sc===0)break}
+  set(best.c);boxes.push(best.q)}
+function baseBoxes(){boxes.length=0;boxes.push({x:-92,y:-92,width:184,height:184,f:1});try{const b=$("dn").getBBox();boxes.push({x:b.x-6,y:b.y-3,width:b.width+12,height:b.height+6})}catch(_){}}
 function place(people,base){ // persona i del camino (0 = buscada) en el anillo de su grado
   const k=people.length-1,out=[];
   people.forEach((p,i)=>{const g=k-i;if(g===0){out.push({x:0,y:0});return}
@@ -251,18 +322,23 @@ function place(people,base){ // persona i del camino (0 = buscada) en el anillo 
     const a=base+(i%2?.4:-.4)*(k-i),r=RAD[Math.min(g,6)];out.push({x:Math.cos(a)*r,y:Math.sin(a)*r})});
   return out;
 }
-function face(p,pt){if(!p.profile_path||(pt.x===0&&pt.y===0))return;
+function face(p,pt){if(!p.profile_path||(pt.x===0&&pt.y===0))return;const r=FR();
   const g=el("g",{transform:`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`,class:"face"});
-  g.append(el("circle",{r:"33",fill:"#0b1a1c",stroke:"#ff8a6b","stroke-width":"3"}));
-  const im=el("image",{href:IMG+p.profile_path,x:"-30",y:"-30",width:"60",height:"60","clip-path":"url(#cp)",preserveAspectRatio:"xMidYMid slice"});g.append(im);faces.append(g)}
-function nameLabel(p,pt){if(pt.x===0&&pt.y===0)return;const r=Math.hypot(pt.x,pt.y)||1,ux=pt.x/r,uy=pt.y/r,[F1]=fs(),off=p.profile_path?48+Math.abs(uy)*F1*.75:16;
-  settle(el("text",{class:"nm",x:(pt.x+ux*off).toFixed(1),y:(pt.y+uy*off+F1*.35).toFixed(1),"font-size":F1.toFixed(0),"text-anchor":Math.abs(ux)<.3?"middle":ux>0?"start":"end"},p.name))}
+  g.append(el("circle",{r:r.toFixed(1),fill:"#0b1a1c",stroke:"#ff8a6b","stroke-width":"3"}));
+  g.append(el("image",{href:IMG+p.profile_path,x:(3-r).toFixed(1),y:(3-r).toFixed(1),width:(2*r-6).toFixed(1),height:(2*r-6).toFixed(1),"clip-path":"url(#cp)",preserveAspectRatio:"xMidYMid slice"}));faces.append(g)}
+function nameLabel(p,pt){if(pt.x===0&&pt.y===0)return;const[F]=fs(),r=p.profile_path?FR():7,G=9,len=Math.hypot(pt.x,pt.y)||1,ux=pt.x/len,uy=pt.y/len;
+  const B=[pt.x,pt.y+r+G+F*.8,"middle"],A=[pt.x,pt.y-r-G-F*.25,"middle"],Rt=[pt.x+r+G,pt.y+F*.35,"start"],Lf=[pt.x-r-G,pt.y+F*.35,"end"];
+  const o=uy>.3?[B,A,Rt,Lf]:uy<-.3?[A,B,Rt,Lf]:ux>0?[Rt,B,A,Lf]:[Lf,B,A,Rt];
+  const t=el("text",{class:"nm","font-size":F.toFixed(0)},p.name);put(t,[...o,[pt.x,B[1]+F*1.15,"middle"],[pt.x,A[1]-F*1.15,"middle"],[pt.x+r+G,pt.y+r+F*.6,"start"],[pt.x-r-G,pt.y+r+F*.6,"end"],[pt.x+r+G,pt.y-r,"start"],[pt.x-r-G,pt.y-r,"end"]]);return t}
 function burst(pt,big){const[X,Y]=toScreen(pt.x,pt.y);emit(X,Y,big?90:26,big?4.5:2.2)}
 function draw(A,B,film,my){return new Promise(res=>{
   const mx=(A.x+B.x)/2,my2=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,k=.22;
   const path=el("path",{class:"trail",d:`M${A.x.toFixed(1)} ${A.y.toFixed(1)}Q${(mx-dy*k).toFixed(1)} ${(my2+dx*k).toFixed(1)} ${B.x.toFixed(1)} ${B.y.toFixed(1)}`});
   trails.append(path);const L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
-  const fin=()=>{path.style.strokeDashoffset=0;const m=path.getPointAtLength(L/2),[,F2]=fs(),mr=Math.hypot(m.x,m.y)||1,off=mr<90?40:14;settle(el("text",{class:"fm",x:(m.x+m.x/mr*off).toFixed(1),y:(m.y+m.y/mr*off).toFixed(1),"font-size":F2.toFixed(0),"text-anchor":"middle"},`${film.title}${film.year?" · "+film.year:""}`));res()};
+  const fin=()=>{path.style.strokeDashoffset=0;const m=path.getPointAtLength(L/2),[,F2]=fs(),mr=Math.hypot(m.x,m.y)||1,nx=m.x/mr,ny=m.y/mr,c=[];for(const[a,b]of[[16,0],[-24,0],[0,34],[0,-34],[46,0],[-52,0],[34,48],[34,-48],[-34,48],[-34,-48],[78,0],[0,70],[0,-70],[-80,0],[110,0],[0,100],[0,-100],[60,90],[60,-90],[-60,90],[-60,-90],[140,0],[-110,0],[0,140],[0,-140],[100,130],[100,-130],[-100,130],[-100,-130],[190,0],[-150,0]]){const K=F2/19;c.push([m.x+(nx*a-ny*b)*K,m.y+(ny*a+nx*b)*K,"middle"])}
+    const words=String(film.title).split(" ");if(film.year)words[words.length-1]+=` · ${film.year}`,lines=[""];for(const w of words){const L2=lines[lines.length-1];if(L2&&(L2+" "+w).length>20&&lines.length<3)lines.push(w);else lines[lines.length-1]=L2?L2+" "+w:w}
+    const t=el("text",{class:"fm","font-size":F2.toFixed(0)});lines.forEach((ln,j)=>t.append(el("tspan",{dy:j?(F2*1.05).toFixed(1):(F2*(.35-(lines.length-1)*.52)).toFixed(1)},ln)));
+    put(t,c);res()};
   if(RM)return fin();
   const dur=Math.min(1300,500+L*2.2),t0=performance.now();
   (function step(t){if(my!==tok)return res();const u=Math.min((t-t0)/dur,1),e=u<.5?2*u*u:1-(-2*u+2)**2/2;path.style.strokeDashoffset=L*(1-e);const pt=path.getPointAtLength(L*e),[X,Y]=toScreen(pt.x,pt.y);emit(X,Y,4,1.2);u<1?requestAnimationFrame(step):fin()})(t0);
@@ -271,14 +347,14 @@ const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 const quips=["Es Ricardo en persona. El centro del círculo.","Primer anillo: compartió set con Ricardo.","Segundo anillo: a un café de distancia.","Tercer anillo: el círculo lo trae de vuelta.","Cuarto anillo: viaje largo, destino seguro.","Quinto anillo: viene de muy lejos, pero llega.","Sexto anillo: el borde del universo, y aun así conduce a Ricardo."];
 const avatar=p=>p.profile_path?`<img src="${IMG}${esc(p.profile_path)}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(p.name))}</span>`;
 
-function clear(){trails.innerHTML="";labels.innerHTML="";faces.innerHTML="";document.querySelectorAll(".dot.lit").forEach(d=>d.classList.remove("lit"))}
+function clear(){baseBoxes();trails.innerHTML="";labels.innerHTML="";faces.innerHTML="";document.querySelectorAll(".dot.lit").forEach(d=>d.classList.remove("lit"))}
 async function cast(id,name){
   const my=++tok;clear();
-  book.innerHTML=`<div class="loading"><span class="orbit"></span><h2>Consultando las estrellas…</h2><p class="q">Si ${esc(name||"esta persona")} no está en el mapa todavía, el oráculo recorre TMDB para encontrarla. Puede tardar hasta un minuto.</p></div>`;
-  if(innerWidth<900)$("circle").scrollIntoView({behavior:"smooth",block:"start"});
+  const moved=openBook();book.innerHTML=`<div class="loading"><span class="orbit"></span><h2>Consultando las estrellas…</h2><p class="q">Si ${esc(name||"esta persona")} no está en el mapa todavía, el oráculo recorre TMDB para encontrarla. Puede tardar hasta un minuto.</p></div>`;
+  if(PORT.matches)circ.scrollIntoView({behavior:"smooth",block:"start"});
   const sp=setInterval(()=>{const[X,Y]=toScreen(0,0);emit(X,Y,6,2.5)},300);
   let d=null;try{const r=await fetch(`${API}?id=${encodeURIComponent(id)}`);d=await r.json()}catch(_){d={error:"No pude comunicarme con el oráculo. Probá de nuevo."}}
-  clearInterval(sp);if(my!==tok)return;
+  clearInterval(sp);if(my!==tok)return;if(moved)await wait(450);if(my!==tok)return;
   if(!d||d.error||!Array.isArray(d.steps)){book.innerHTML=`<h2>El círculo se quedó en silencio</h2><p class="q">${esc(d?.error||"Algo falló.")}</p>${chips()}`;return}
   render(d.steps,d.degree,my);
 }
@@ -289,22 +365,25 @@ async function render(steps,k,my){
   $("again").onclick=()=>{++tok;clear();render(steps,k,tok)};
   $("cp").onclick=async e=>{const t=steps.map(x=>x.type==="person"?x.name:`(${x.title}${x.year?", "+x.year:""})`).join(" → ")+` · Número de Darín ${k}`;try{await navigator.clipboard.writeText(t);e.target.textContent="¡Copiado!"}catch(_){e.target.textContent="No se pudo copiar"}};
   const pts=place(people,hash(who.name)/4294967296*6.283),st=$("steps"),add=h=>st.insertAdjacentHTML("beforeend",h);
-  const darin=people[people.length-1];if(darin?.profile_path)$("darinface").innerHTML=`<image href="${IMG}${esc(darin.profile_path)}" x="-40" y="-40" width="80" height="80" clip-path="url(#cpd)" preserveAspectRatio="xMidYMid slice" opacity=".92"/>`;
+  baseBoxes();pts.forEach((pt,i)=>{if(pt.x||pt.y){const r=people[i].profile_path?FR()+4:9;boxes.push({x:pt.x-r,y:pt.y-r,width:2*r,height:2*r,f:1})}});
+  const NL=people.map((p,i)=>{const t=nameLabel(p,pts[i]);if(t)t.style.display="none";return t}),show1=i=>{if(NL[i])NL[i].style.display=""};
+  const darin=people[people.length-1];if(darin?.profile_path)$("darinface").innerHTML=`<image href="${IMG}${esc(darin.profile_path)}" x="-40" y="-40" width="80" height="80" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice" opacity=".92"/>`;
   await wait(250);if(my!==tok)return;
-  face(people[0],pts[0]);nameLabel(people[0],pts[0]);burst(pts[0],k===0);
+  face(people[0],pts[0]);show1(0);burst(pts[0],k===0);
   add(`<li${k===0?' class="sun"':""}>${avatar(people[0])}<span><b>${esc(people[0].name)}</b></span></li>`);
   for(let i=0;i<films.length;i++){await wait(300);if(my!==tok)return;await draw(pts[i],pts[i+1],films[i],my);if(my!==tok)return;
-    face(people[i+1],pts[i+1]);nameLabel(people[i+1],pts[i+1]);burst(pts[i+1],i+1===people.length-1);
+    face(people[i+1],pts[i+1]);show1(i+1);burst(pts[i+1],i+1===people.length-1);
     add(`<li${i+1===people.length-1?' class="sun"':""}>${avatar(people[i+1])}<span>en <i>${esc(films[i].title)}</i>${films[i].year?` (${films[i].year})`:""} con <b>${esc(people[i+1].name)}</b></span></li>`)}
 }
 
 /* ---------- buscador ---------- */
 const QK=[["Kevin Bacon",4724],["Meryl Streep",5064],["Lali Espósito",null],["Pedro Pascal",null],["Anya Taylor-Joy",null]];
 const chips=()=>`<div class="chips">${QK.map(([n,id])=>`<button class="chip" type="button" data-q="${esc(n)}"${id?` data-id="${id}"`:""}>${esc(n)}</button>`).join("")}</div>`;
-book.addEventListener("click",async e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.id)return pick(+b.dataset.id,b.dataset.q);q.value=b.dataset.q;const r=await search(b.dataset.q);if(r[0])pick(r[0].id,r[0].name)});
+document.addEventListener("click",async e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.id)return pick(+b.dataset.id,b.dataset.q);q.value=b.dataset.q;const r=await search(b.dataset.q);if(r[0])pick(r[0].id,r[0].name)});
 const tip=$("tip"),tImg=tip.querySelector("img"),tTx=tip.querySelector("span");
-svg.addEventListener("mouseover",e=>{const d=e.target.closest(".dot[data-id]");if(!d)return;const pp=d.dataset.p;tImg.style.display=pp?"":"none";if(pp)tImg.src=IMG+pp;tTx.textContent=d.dataset.n;const r=d.getBoundingClientRect();tip.style.left=Math.min(Math.max(r.left+r.width/2,60),innerWidth-60)+"px";tip.style.top=Math.max(r.top-8,pp?130:40)+"px";tip.classList.add("on")});
-svg.addEventListener("mouseout",e=>{if(e.target.closest(".dot[data-id]"))tip.classList.remove("on")});
+const lin=$("lineage");function lineage(id){let a=pos.get(id);if(!a)return;const pts=[a];for(let n=0;n<8;n++){const pa=par.get(id);const b=pos.get(pa);if(!b)break;pts.push(b);id=pa}pts.push({x:0,y:0});lin.innerHTML=`<polyline class="lin" points="${pts.map(q=>q.x.toFixed(1)+","+q.y.toFixed(1)).join(" ")}"/>`}
+svg.addEventListener("mouseover",e=>{const d=e.target.closest(".dot[data-id]");if(!d)return;lineage(+d.dataset.id);const pp=d.dataset.p;tImg.style.display=pp?"":"none";if(pp)tImg.src=IMG+pp;tTx.textContent=d.dataset.n;const r=d.getBoundingClientRect();tip.style.left=Math.min(Math.max(r.left+r.width/2,60),innerWidth-60)+"px";tip.style.top=Math.max(r.top-8,pp?130:40)+"px";tip.classList.add("on")});
+svg.addEventListener("mouseout",e=>{if(e.target.closest(".dot[data-id]")){tip.classList.remove("on");lin.innerHTML=""}});
 svg.addEventListener("click",e=>{const d=e.target.closest(".dot[data-id]");if(d)pick(+d.dataset.id,d.dataset.n)});
 const q=$("q"),sg=$("sugg");let sel=-1,cur=[],timer=0,qtok=0;
 async function search(text){try{const r=await fetch(`${API}?q=${encodeURIComponent(text)}`);const d=await r.json();return d.results||[]}catch(_){return[]}}
@@ -315,7 +394,7 @@ q.addEventListener("keydown",e=>{if(!cur.length)return;if(e.key==="ArrowDown"){s
 q.addEventListener("blur",()=>setTimeout(()=>{cur=[];renderS()},180));
 sg.addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();const p=cur[+li.dataset.i];pick(p.id,p.name)}});
 function pick(id,name){if(name)q.value=name;cur=[];renderS();cast(id,name)}
-$("f").addEventListener("submit",async e=>{e.preventDefault();if(sel>=0&&cur[sel])return pick(cur[sel].id,cur[sel].name);const v=q.value.trim();if(!v)return;const r=cur.length?cur:await search(v);if(r[0])pick(r[0].id,r[0].name);else book.innerHTML=`<h2>El círculo no reconoce ese nombre</h2><p class="q">No encontré a <b>${esc(v)}</b> en TMDB. Revisá cómo está escrito.</p>${chips()}`});
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(sel>=0&&cur[sel])return pick(cur[sel].id,cur[sel].name);const v=q.value.trim();if(!v)return;const r=cur.length?cur:await search(v);if(r[0])pick(r[0].id,r[0].name);else show(`<h2>El círculo no reconoce ese nombre</h2><p class="q">No encontré a <b>${esc(v)}</b> en TMDB. Revisá cómo está escrito.</p>${chips()}`)});
 $("rnd").onclick=e=>{emit(e.clientX,e.clientY,30,3);const dots=[...document.querySelectorAll(".dot[data-id]")];if(dots.length){const d=dots[Math.floor(Math.random()*dots.length)];pick(+d.dataset.id,d.dataset.n)}else pick(4724,"Kevin Bacon")};
 
 /* ---------- números ---------- */
@@ -323,8 +402,24 @@ async function stats(){const i=await rpc("oraculo_info");const fmt=n=>Number(n||
   const done=i?.precarga?.done;
   $("stats").innerHTML=[[fmt(i?.titulos),"películas y series con elenco cargado"],[done?fmt(i?.personas):"…","personas conectadas con Ricardo"],[done&&i?.promedio?String(i.promedio).replace(".",","):"…","número de Darín promedio"],[done&&i?.max?i.max:"…","anillos hasta el borde"]].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
 }
-book.innerHTML=`<h2>El círculo espera</h2><p class="q">Escribí un nombre, tocá una estrella o elegí una de estas para empezar.</p>${chips()}`;
-constellation();stats();
+$("chips").innerHTML=chips();
+const h1=$("h1");h1.setAttribute("aria-label",h1.textContent);{let n=0;h1.innerHTML=h1.textContent.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="l" style="--i:${n++}">${esc(c)}</span>`).join("")}</span>`).join(" ")}
+let amb=false,vis=true;
+function ambient(){if(amb||RM)return;amb=true;try{new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(circ)}catch(_){}
+  setInterval(()=>{if(document.hidden||!vis)return;const a=Math.random()*6.283,r=Math.sqrt(Math.random())*480,[X,Y]=toScreen(Math.cos(a)*r,Math.sin(a)*r);
+    P.push({x:X,y:Y,vx:(Math.random()-.5)*.25,vy:-.15-Math.random()*.35,l:1,d:.004+Math.random()*.005,s:.5+Math.random()*1.2,g:-.002,fi:1,c:Math.random()<.55?"143,245,210":"255,194,174"});
+    if(!run){run=true;requestAnimationFrame(tick)}},110)}
+function intro(){const de=document.documentElement;if(RM||!de.classList.contains("ip")){de.classList.remove("ip");return ambient()}
+  let on=true;const t0=performance.now(),evs=["pointerdown","keydown","wheel","touchstart"];
+  const end=()=>{if(!on)return;on=false;de.classList.remove("ip");evs.forEach(v=>removeEventListener(v,end));ambient()};
+  evs.forEach(v=>addEventListener(v,end,{passive:true}));
+  (function sp(t){if(!on)return;const u=(t-t0-250)/1500;if(u<0)return requestAnimationFrame(sp);const[CX,CY]=toScreen(0,0);
+    if(u>=1){emit(CX,CY,150,6);emit(CX,CY,70,3,"255,200,170");return}
+    const e=u<.5?2*u*u:1-(-2*u+2)**2/2,r=Math.min(innerWidth,innerHeight)*.56*(1-e),a=-1.571+e*11,X=CX+Math.cos(a)*r,Y=CY+Math.sin(a)*r;
+    emit(X,Y,6,1);P.push({x:X,y:Y,vx:0,vy:0,l:1,d:.07,s:3.6,g:0,c:"255,236,220"});requestAnimationFrame(sp)})(t0);
+  setTimeout(()=>{if(!on)return;const b=h1.getBoundingClientRect();for(let i=0;i<50;i++)emit(b.left+Math.random()*b.width,b.top+Math.random()*b.height,2,1.4,Math.random()<.5?"255,214,196":"143,245,210")},2700);
+  setTimeout(end,5600)}
+intro();constellation();stats();
 
 }
 </script>
