@@ -127,9 +127,9 @@ create or replace function public.oraculo_info() returns jsonb language sql stab
 $$;
 
 create or replace function public.oraculo_constelacion(por_anillo integer default 50) returns jsonb language sql stable security definer set search_path = public as $$
-  select coalesce(jsonb_agg(jsonb_build_object('id', id, 'name', name, 'degree', degree, 'parent', parent_id)), '[]'::jsonb)
+  select coalesce(jsonb_agg(jsonb_build_object('id', id, 'name', name, 'degree', degree, 'parent', parent_id, 'profile_path', profile_path)), '[]'::jsonb)
   from (
-    select p.id, p.name, t.degree, t.parent_id,
+    select p.id, p.name, p.profile_path, t.degree, t.parent_id,
            row_number() over (partition by t.degree order by p.popularity desc nulls last) as rn
     from darin_tree t join people p on p.id = t.person_id
     where t.degree > 0
