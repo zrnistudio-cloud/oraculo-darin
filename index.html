@@ -361,14 +361,14 @@ const avatar=p=>p.profile_path?`<img src="${IMG}${esc(p.profile_path)}" alt="" l
 
 function clear(){baseBoxes();trails.innerHTML="";labels.innerHTML="";faces.innerHTML="";document.querySelectorAll(".dot.lit").forEach(d=>d.classList.remove("lit"))}
 async function cast(id,name){
-  const my=++tok;clear();
+  const my=++tok;
   const moved=openBook();book.innerHTML=`<div class="loading"><span class="orbit"></span><h2>Consultando las estrellas…</h2><p class="q">Si ${esc(name||"esta persona")} no está en el mapa todavía, el oráculo recorre TMDB para encontrarla. Puede tardar hasta un minuto.</p></div>`;
   if(PORT.matches)circ.scrollIntoView({behavior:"smooth",block:"start"});
   const sp=setInterval(()=>{const[X,Y]=toScreen(0,0);emit(X,Y,6,2.5)},300);
   let d=null;try{const r=await fetch(`${API}?id=${encodeURIComponent(id)}`);d=await r.json()}catch(_){d={error:"No pude comunicarme con el oráculo. Probá de nuevo."}}
   clearInterval(sp);if(my!==tok)return;if(moved)await wait(450);if(my!==tok)return;
   if(!d||d.error||!Array.isArray(d.steps)){book.innerHTML=`<h2>El círculo se quedó en silencio</h2><p class="q">${esc(d?.error||"Algo falló.")}</p>${chips()}`;return}
-  render(d.steps,d.degree,my);
+  clear();render(d.steps,d.degree,my);
 }
 async function render(steps,k,my){
   const people=steps.filter(s=>s.type==="person"),films=steps.filter(s=>s.type==="title");
@@ -405,7 +405,7 @@ q.addEventListener("keydown",e=>{if(!cur.length)return;if(e.key==="ArrowDown"){s
 q.addEventListener("blur",()=>setTimeout(()=>{cur=[];renderS()},180));
 sg.addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();const p=cur[+li.dataset.i];pick(p.id,p.name)}});
 function pick(id,name){if(name)q.value=name;cur=[];renderS();cast(id,name)}
-$("f").addEventListener("submit",async e=>{e.preventDefault();if(sel>=0&&cur[sel])return pick(cur[sel].id,cur[sel].name);const v=q.value.trim();if(!v)return;const r=cur.length?cur:await search(v);if(r[0])pick(r[0].id,r[0].name);else show(`<h2>El círculo no reconoce ese nombre</h2><p class="q">No encontré a <b>${esc(v)}</b> en TMDB. Revisá cómo está escrito.</p>${chips()}`)});
+$("f").addEventListener("submit",async e=>{e.preventDefault();if(sel>=0&&cur[sel])return pick(cur[sel].id,cur[sel].name);const v=q.value.trim();if(v.length<2)return;const r=cur.length?cur:await search(v);if(r[0])pick(r[0].id,r[0].name);else show(`<h2>El círculo no reconoce ese nombre</h2><p class="q">No encontré a <b>${esc(v)}</b> en TMDB. Revisá cómo está escrito.</p>${chips()}`)});
 $("rnd").onclick=e=>{emit(e.clientX,e.clientY,30,3);const dots=[...document.querySelectorAll(".dot[data-id]")];if(dots.length){const d=dots[Math.floor(Math.random()*dots.length)];pick(+d.dataset.id,d.dataset.n)}else pick(4724,"Kevin Bacon")};
 
 /* ---------- números ---------- */
