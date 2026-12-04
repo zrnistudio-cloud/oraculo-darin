@@ -405,7 +405,7 @@ $("rnd").onclick=e=>{emit(e.clientX,e.clientY,30,3);const dots=[...document.quer
 
 /* ---------- números ---------- */
 async function stats(){const i=await rpc("oraculo_info");const fmt=n=>Number(n||0).toLocaleString("es-AR");
-  const done=i?.precarga?.done;
+  const done=!!(i&&i.personas>1000&&i.promedio);
   $("stats").innerHTML=[[fmt(i?.titulos),"películas y series con elenco cargado"],[done?fmt(i?.personas):"…","personas conectadas con Ricardo"],[done&&i?.promedio?String(i.promedio).replace(".",","):"…","número de Darín promedio"],[done&&i?.max?i.max:"…","anillos hasta el borde"]].map(([b,t])=>`<div class="stat"><b>${b}</b><span>${t}</span></div>`).join("");
 }
 $("chips").innerHTML=chips();
