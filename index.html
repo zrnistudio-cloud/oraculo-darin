@@ -250,7 +250,7 @@ function face(p,pt){if(!p.profile_path||(pt.x===0&&pt.y===0))return;
   const g=el("g",{transform:`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`,class:"face"});
   g.append(el("circle",{r:"33",fill:"#0b1a1c",stroke:"#ff8a6b","stroke-width":"3"}));
   const im=el("image",{href:IMG+p.profile_path,x:"-30",y:"-30",width:"60",height:"60","clip-path":"url(#cp)",preserveAspectRatio:"xMidYMid slice"});g.append(im);faces.append(g)}
-function nameLabel(p,pt){if(pt.x===0&&pt.y===0)return;const r=Math.hypot(pt.x,pt.y)||1,ux=pt.x/r,uy=pt.y/r,[F1]=fs(),off=p.profile_path?42:16;
+function nameLabel(p,pt){if(pt.x===0&&pt.y===0)return;const r=Math.hypot(pt.x,pt.y)||1,ux=pt.x/r,uy=pt.y/r,[F1]=fs(),off=p.profile_path?48+Math.abs(uy)*F1*.75:16;
   settle(el("text",{class:"nm",x:(pt.x+ux*off).toFixed(1),y:(pt.y+uy*off+F1*.35).toFixed(1),"font-size":F1.toFixed(0),"text-anchor":Math.abs(ux)<.3?"middle":ux>0?"start":"end"},p.name))}
 function burst(pt,big){const[X,Y]=toScreen(pt.x,pt.y);emit(X,Y,big?90:26,big?4.5:2.2)}
 function draw(A,B,film,my){return new Promise(res=>{
@@ -317,7 +317,7 @@ async function stats(){const i=await rpc("oraculo_info");const fmt=n=>Number(n||
 }
 book.innerHTML=`<h2>El círculo espera</h2><p class="q">Escribí un nombre, tocá una estrella o elegí una de estas para empezar.</p>${chips()}`;
 constellation();stats();
-setTimeout(()=>{if(!tok)pick(4724,"Kevin Bacon")},900);
+
 }
 </script>
 </body>
