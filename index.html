@@ -130,6 +130,7 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
 }
 @keyframes bookup{from{opacity:0;transform:translateY(20px)}}
 .dn{animation:none}
+.ip .dface{transform-box:fill-box;transform-origin:center;animation:ignite 1.2s cubic-bezier(.2,1.7,.4,1) 1.9s both}
 .tr,.wave{display:none}
 .lin{fill:none;stroke:var(--spell);stroke-width:2;opacity:.75;stroke-dasharray:5 7;animation:flow .9s linear infinite;filter:url(#glow)}
 @keyframes flow{to{stroke-dashoffset:-24}}
@@ -274,7 +275,7 @@ ${[1,2,3,4,5,6].map(g=>`<g class="ringin" style="--d:${(1.95+g*.12).toFixed(2)}s
 <g>${[1,2,3,4,5,6].map(g=>RAD[g]).concat(492).map((r,i)=>`<circle class="tr" r="${r}" pathLength="1" transform="rotate(${i*57-90})" style="--d:${(1.8+i*.12).toFixed(2)}s"/>`).join("")}</g><circle class="wave" r="40"/>
 <g id="lineage"></g><g id="edges"></g><g id="dots"></g>
 <circle class="halo" r="110" fill="url(#halo)"/><g class="runes"><g>${rot(-360,70)}<text font-family="Cinzel" font-size="14" letter-spacing="7" fill="rgba(143,245,210,.6)"><textPath href="#rp2">${"✦ ☽ ✧ ☉ ✦ ☾ ✧ ☉ ".repeat(3)}</textPath></text></g></g><g class="raysin"><g>${rot(360,40)}${Array.from({length:24},(_,i)=>{const a=i*.2618,l=i%2?66:84;return `<line x1="${(Math.cos(a)*48).toFixed(1)}" y1="${(Math.sin(a)*48).toFixed(1)}" x2="${(Math.cos(a)*l).toFixed(1)}" y2="${(Math.sin(a)*l).toFixed(1)}" stroke="#ff8a6b" stroke-width="3" stroke-linecap="round"/>`}).join("")}</g></g>
-<circle class="sunc" r="42" fill="url(#sun)" filter="url(#glow)"/><g id="darinface"></g>
+<circle class="sunc" r="42" fill="url(#sun)" filter="url(#glow)"/><g id="darinface" class="dface"><image href="${IMG}/2laJXyYQkL9YdLL1PRdD3hLZ6Uy.jpg" x="-38" y="-38" width="76" height="76" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice"/><circle r="38" fill="none" stroke="#ffd2c2" stroke-width="2.5"/></g>
 <text class="nm dn" id="dn" y="-100" text-anchor="middle" font-size="34">Ricardo Darín</text>
 <g id="trails"></g><g id="faces"></g><g id="labels"></g>`;
 
@@ -371,7 +372,7 @@ async function render(steps,k,my){
   const pts=place(people,hash(who.name)/4294967296*6.283),st=$("steps"),add=h=>st.insertAdjacentHTML("beforeend",h);
   baseBoxes();pts.forEach((pt,i)=>{if(pt.x||pt.y){const r=people[i].profile_path?FR()+4:9;boxes.push({x:pt.x-r,y:pt.y-r,width:2*r,height:2*r,f:1})}});
   const NL=people.map((p,i)=>{const t=nameLabel(p,pts[i]);if(t)t.style.display="none";return t}),show1=i=>{if(NL[i])NL[i].style.display=""};
-  const darin=people[people.length-1];if(darin?.profile_path)$("darinface").innerHTML=`<image href="${IMG}${esc(darin.profile_path)}" x="-40" y="-40" width="80" height="80" clip-path="url(#cp)" preserveAspectRatio="xMidYMid slice" opacity=".92"/>`;
+  const darin=people[people.length-1];if(darin?.profile_path){const im=$("darinface").querySelector("image");if(im)im.setAttribute("href",IMG+darin.profile_path)};
   await wait(250);if(my!==tok)return;
   face(people[0],pts[0]);show1(0);burst(pts[0],k===0);
   add(`<li${k===0?' class="sun"':""}>${avatar(people[0])}<span><b>${esc(people[0].name)}</b></span></li>`);
