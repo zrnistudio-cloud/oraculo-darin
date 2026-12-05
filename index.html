@@ -135,6 +135,27 @@ h1 .l{display:inline-block;color:transparent;background:linear-gradient(105deg,t
  .hero{height:auto;min-height:100svh;grid-template-rows:auto auto auto auto;align-content:center;overflow:visible}
  .arena{container-type:normal}.circle{width:min(100%,680px)}
 }
+
+@media (max-width:600px){
+ html{overflow-x:hidden}
+ .hero{min-height:0;align-content:start;overflow-x:clip;overflow-y:visible;padding-top:22px;padding-bottom:10px;gap:8px}
+ .top{padding-bottom:0}
+ .kick{font-size:12px;margin-bottom:6px}
+ .sub{font-size:17px;line-height:1.4;margin:8px auto 14px;padding:0 4px}
+ .search{gap:8px}
+ .search input{font-size:17px;padding:10px 16px;min-height:48px}
+ .search .btn{min-height:48px;padding:0 18px;font-size:14px}
+ .search #rnd{min-height:40px;padding:0 22px}
+ .sugg{top:56px}
+ .sugg li{align-items:center}
+ .sugg small{white-space:normal}
+ .circle{width:100%;margin:4px auto 0}
+ .reading{padding-top:6px}
+ .book{padding:22px 18px}
+ .book .k{font-size:56px}
+ .book h2{font-size:22px;line-height:1.2}
+ .steps li{gap:12px;font-size:17px}
+}
 @keyframes bookup{from{opacity:0;transform:translateY(20px)}}
 .dn{animation:none}
 .ip .dface{transform-box:fill-box;transform-origin:center;animation:ignite 1.2s cubic-bezier(.2,1.7,.4,1) 1.9s both}
@@ -317,7 +338,7 @@ function openBook(){bookEl.hidden=false;return false}
 function closeBook(){bookEl.hidden=true}
 $("x").onclick=closeBook;
 function show(h){openBook();book.innerHTML=h}
-const fs=()=>{const w=svg.clientWidth||800;return [Math.max(24,12.5/(w/1000)),Math.max(19,10/(w/1000))]};
+const fs=()=>{const w=svg.clientWidth||800;return [Math.max(24,13.5/(w/1000)),Math.max(19,11.5/(w/1000))]};
 function el(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
 const boxes=[];const FR=()=>{const w=svg.clientWidth||800;return Math.max(34,21/(w/1000))};
 const hit=b=>boxes.some(c=>b.x<c.x+c.width&&c.x<b.x+b.width&&b.y<c.y+c.height&&c.y<b.y+b.height);
@@ -429,6 +450,7 @@ function intro(){const de=document.documentElement;if(RM||!de.classList.contains
     emit(X,Y,6,1);P.push({x:X,y:Y,vx:0,vy:0,l:1,d:.07,s:3.6,g:0,c:"255,236,220"});requestAnimationFrame(sp)})(t0);
   setTimeout(()=>{if(!on)return;const b=h1.getBoundingClientRect();for(let i=0;i<50;i++)emit(b.left+Math.random()*b.width,b.top+Math.random()*b.height,2,1.4,Math.random()<.5?"255,214,196":"143,245,210")},2700);
   setTimeout(end,5600)}
+if(matchMedia("(max-width:600px)").matches)q.placeholder="Escribí un actor o actriz…";
 intro();constellation();stats();
 
 }
